@@ -1,0 +1,157 @@
+{
+  "name": "ted-editor",
+  "displayName": "ted - Markdown 表エディター",
+  "description": "Markdown の表を Excel のような格子で編集して書き戻すビュー",
+  "version": "0.1.0",
+  "icon": "images/icon.png",
+  "publisher": "tdfm3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tdfm3/ted.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ted.editTable",
+        "category": "ted", "title": "表を編集（カーソル位置に無ければ新しい表）"
+      },
+      {
+        "command": "ted.apply",
+        "category": "ted", "title": "表を Markdown へ書き戻す（閉じない）"
+      },
+      {
+        "command": "ted.saveClose",
+        "category": "ted", "title": "表を書き戻して閉じる（Ctrl+Shift+S）"
+      },
+      {
+        "command": "ted.showProblems",
+        "category": "ted", "title": "問題パネルを開く（lint 結果）"
+      },
+      { "command": "ted.insertCol", "category": "ted", "title": "列を右に追加（Ctrl+L）" },
+      { "command": "ted.insertColLeft", "category": "ted", "title": "列を左に追加（Ctrl+Shift+L）" },
+      { "command": "ted.copyCol", "category": "ted", "title": "列をコピー（Ctrl+Shift+C・列専用バッファへ）" },
+      { "command": "ted.pasteCol", "category": "ted", "title": "列を左に貼り付け（Ctrl+Shift+V・列専用バッファから）" },
+      { "command": "ted.deleteCol", "category": "ted", "title": "列を切り取り（Ctrl+BackSpace）" },
+      { "command": "ted.insertRowAbove", "category": "ted", "title": "行を上に挿入（Ctrl+U）" },
+      { "command": "ted.insertRowBelow", "category": "ted", "title": "行を下に挿入（Ctrl+D）" },
+      { "command": "ted.deleteRow", "category": "ted", "title": "行を削除（Ctrl+Delete）" },
+      { "command": "ted.toggleColumnRange", "category": "ted", "title": "列の範囲指定を開始 / 解除（Ctrl+M）" },
+      { "command": "ted.alignLeft", "category": "ted", "title": "列を左寄せにする（F2・もう一度で既定）" },
+      { "command": "ted.alignCenter", "category": "ted", "title": "列を中央にする（F3・もう一度で既定）" },
+      { "command": "ted.alignRight", "category": "ted", "title": "列を右寄せにする（F4・もう一度で既定）" },
+      { "command": "ted.selectAll", "category": "ted", "title": "全列を範囲にする（Ctrl+A）" },
+      { "command": "ted.clearCols", "category": "ted", "title": "列を空にする（範囲か現在の列。Delete）" },
+      { "command": "ted.copyClipboard", "category": "ted", "title": "コピー（範囲の列か現在のセルをクリップボードへ。Ctrl+C）" },
+      { "command": "ted.pasteClipboard", "category": "ted", "title": "貼り付け（クリップボードの表を現在のセルから。Ctrl+V）" },
+      { "command": "ted.zoomIn", "category": "ted", "title": "文字を拡大（Ctrl+=）" },
+      { "command": "ted.zoomOut", "category": "ted", "title": "文字を縮小（Ctrl+-）" },
+      { "command": "ted.zoomReset", "category": "ted", "title": "文字の大きさを 100% に戻す（Ctrl+0）" },
+      { "command": "ted.fitColumn", "category": "ted", "title": "列幅を内容に合わせる（現在の列。列ラベル右端のダブルクリックと同じ）" },
+      { "command": "ted.resetColumnWidths", "category": "ted", "title": "列幅をすべて自動に戻す" }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ted.editTable",
+          "when": "editorLangId == markdown",
+          "group": "ted@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ted.editTable",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "ted.apply",
+          "when": "activeWebviewPanelId == 'ted.tableView'"
+        },
+        {
+          "command": "ted.saveClose",
+          "when": "activeWebviewPanelId == 'ted.tableView'"
+        },
+        {
+          "command": "ted.showProblems",
+          "when": "activeWebviewPanelId == 'ted.tableView'"
+        },
+        { "command": "ted.insertCol", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.insertColLeft", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.copyCol", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.pasteCol", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.deleteCol", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.insertRowAbove", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.insertRowBelow", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.deleteRow", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.toggleColumnRange", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.alignLeft", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.alignCenter", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.alignRight", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.selectAll", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.clearCols", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.copyClipboard", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.pasteClipboard", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.zoomIn", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.zoomOut", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.zoomReset", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.fitColumn", "when": "activeWebviewPanelId == 'ted.tableView'" },
+        { "command": "ted.resetColumnWidths", "when": "activeWebviewPanelId == 'ted.tableView'" }
+      ],
+      "webview/context": [
+        { "command": "ted.insertColLeft", "group": "1_col@1", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(column|cell)$/" },
+        { "command": "ted.insertCol", "group": "1_col@2", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(column|cell)$/" },
+        { "command": "ted.deleteCol", "group": "1_col@3", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(column|cell)$/" },
+        { "command": "ted.pasteCol", "group": "1_col@4", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(column|cell)$/" },
+        { "command": "ted.insertRowAbove", "group": "2_row@1", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(row|cell)$/" },
+        { "command": "ted.insertRowBelow", "group": "2_row@2", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(row|cell)$/" },
+        { "command": "ted.deleteRow", "group": "2_row@3", "when": "webviewId == 'ted.tableView' && !ted.editing && webviewSection =~ /^(row|cell)$/" }
+      ]
+    },
+    "keybindings": [
+      { "command": "ted.editTable", "key": "ctrl+alt+t", "when": "editorTextFocus && editorLangId == markdown" },
+      { "command": "ted.undo", "key": "ctrl+z", "when": "activeWebviewPanelId == 'ted.tableView'" },
+      { "command": "ted.redo", "key": "ctrl+y", "when": "activeWebviewPanelId == 'ted.tableView'" },
+      { "command": "ted.redo", "key": "ctrl+shift+z", "when": "activeWebviewPanelId == 'ted.tableView'" },
+      { "command": "ted.apply", "key": "ctrl+s", "when": "activeWebviewPanelId == 'ted.tableView'" },
+      { "command": "ted.saveClose", "key": "ctrl+shift+s", "when": "activeWebviewPanelId == 'ted.tableView'" },
+      { "command": "ted.showProblems", "key": "ctrl+shift+m", "when": "activeWebviewPanelId == 'ted.tableView'" }
+    ],
+    "configuration": {
+      "title": "ted",
+      "properties": {
+        "ted.fontFamily": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "格子ビューのフォント（CSS の `font-family` 形式。例: `\"BIZ UDGothic\", sans-serif`）。空なら既定の `\"Meiryo\", \"MS Gothic\", sans-serif`。開いているビューにも即座に反映されます。"
+        },
+        "ted.fontSize": {
+          "type": "number",
+          "default": 13,
+          "minimum": 8,
+          "maximum": 40,
+          "markdownDescription": "格子ビューのセルの文字の大きさ（px・8〜40）。行 / 列ラベルは変わりません。一時的に変えるだけなら Ctrl+= / Ctrl+- / Ctrl+0（開き直すと戻ります）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "node -e \"require('fs').copyFileSync('../../LICENSE','LICENSE')\" && vsce package --no-dependencies -o dist/ted-editor.vsix"
+  },
+  "dependencies": {
+    "@ted/core": "*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0"
+  }
+}

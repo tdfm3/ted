@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.vsix
+# vsix に同梱するために、パッケージ時にルートの LICENSE から複製する
+package/editor/LICENSE
+.vscode/
+.DS_Store
+Thumbs.db
